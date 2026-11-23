@@ -8,6 +8,8 @@
 | 1 | `--fail-under` or `--fail-on` tripped |
 | 2 | The audit could not run: bad URL, start page unreachable, bad config, missing browser |
 
+CI runs never check for updates or prompt: the check only runs when stdin and stderr are a terminal.
+
 ## Thresholds
 
 ```bash

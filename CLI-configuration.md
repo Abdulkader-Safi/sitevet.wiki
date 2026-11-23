@@ -66,6 +66,7 @@ These live under `[cli]` in the file, and have flags of their own:
 | `fail_on` | `--fail-on error\|warning` | Exit 1 when a finding of this severity fails |
 | `baseline` | `--baseline last\|<id>\|<file.json>` | Compare with an earlier run. See [CLI history and baselines](CLI-history-and-baselines) |
 | `save` | `--no-save` | Save the run to history. Default true |
+| `update_check` | none | Ask about a new release before an audit at a terminal, at most once a day. Default true |
 
 `--quiet` (`-q`) prints only errors.
 
@@ -77,3 +78,4 @@ These live under `[cli]` in the file, and have flags of their own:
 | `SITEVET_CHROME` | Path to the Chrome binary |
 | `SITEVET_HOME` | Folder for the run history (`history.db`) |
 | `SITEVET_LOG` | Log filter for `--verbose`, for example `sitevet=debug` |
+| `SITEVET_NO_UPDATE_CHECK` | Any value turns off the update check before audits |

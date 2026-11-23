@@ -7,7 +7,7 @@ It ships two ways from one codebase:
 - **The CLI**, `sitevet`, for audits from the terminal or as a CI step that fails when the score drops.
 - **The library**, the `sitevet` crate, for Rust apps that want audits inside their own product: typed reports, streaming progress events and your own rules.
 
-This wiki covers sitevet 0.6.0.
+This wiki covers sitevet 0.7.0.
 
 ## Start here
 

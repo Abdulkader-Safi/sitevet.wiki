@@ -13,7 +13,7 @@ The report opens on the Pages view: categories on the left, pages in the middle 
 Progress goes to stderr while it runs (shortened here):
 
 ```text
-sitevet 0.6.0  https://example.com
+sitevet 0.7.0  https://example.com
 up to 100 pages, depth 5
 crawling...
 crawled 5 pages, running 490 checks
@@ -67,6 +67,19 @@ sitevet audit https://example.com --browser --render-crawl --out report.html
 | `sitevet history` | Lists saved runs, newest first |
 | `sitevet show <id>` | Renders a saved run again, without crawling |
 | `sitevet diff <a> <b>` | Compares two saved runs |
+| `sitevet update` | Installs the latest release, or says you have it |
+
+## Updates
+
+Before an audit at a terminal, sitevet asks GitHub for the latest release at most once a day. When a newer one is out it asks:
+
+```
+sitevet 0.7.1 is out (you have 0.7.0). Update now? [y/N]
+```
+
+Yes installs it and reruns the same audit on the new version. No, or a failed check, audits on the version you have. The update goes the way you installed: the release installer runs again into the same folder, or `cargo install sitevet-cli` when the binary is in Cargo's bin folder. Any other copy gets the command printed instead.
+
+The check never runs in CI or when output is piped, since nobody is there to answer. `SITEVET_NO_UPDATE_CHECK=1` or `update_check = false` under `[cli]` turns it off everywhere. The request sends nothing but `sitevet/<version>` as the user agent.
 
 `--plain` turns off colour on any command. `--verbose` (or `-v`) prints debug logs to stderr; `SITEVET_LOG=sitevet=debug` sets a custom filter.
 
