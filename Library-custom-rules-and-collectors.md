@@ -54,7 +54,7 @@ A rule runs as soon as its inputs exist. Pick the stage by what you need from `R
 
 | Stage | Runs | `RuleCx` has |
 | --- | --- | --- |
-| `Stage::Dom` | During the crawl, per page | `page` (the extracted `PageData`), `dom` (the parsed `scraper::Html`), `html` (the raw HTML), `site` |
+| `Stage::Dom` | During the crawl, per page | `page` (the extracted `PageData`, including `page.tech`: one `TechHit` with `name`, `category` and `evidence` per vendor found), `dom` (the parsed `scraper::Html`), `html` (the raw HTML), `site` |
 | `Stage::Enriched` | After the crawl, once the page's links are checked | `page`, `links` (a status for every link on the page), `site` |
 | `Stage::Rendered` | After the browser or PageSpeed Insights stage | `page`, `rendered` (axe results and performance metrics), `links`, `site` |
 

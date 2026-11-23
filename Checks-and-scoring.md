@@ -32,6 +32,28 @@ These run once after the crawl and compare pages:
 
 Next to the findings, every page gets measurements that never touch the score: title and description lengths, link and heading tables, Open Graph and Twitter tags, word counts and readability in the page's language, keyword tables, answer-engine signals (an answer near the top, question headings, AI crawler access, `llms.txt`), the structured data tree, author and dates, the tech stack (analytics, ad pixels, CMS, frameworks and CDN, found from scripts, markup, headers, cookies and meta tags), and with `--browser` the full timing breakdown. The site-wide measurements count each vendor across pages.
 
+### Tech stack
+
+sitevet recognises 36 vendors from its own signature list (no Wappalyzer data):
+
+| Type | Vendors |
+| --- | --- |
+| Analytics | Google Analytics, Google Tag Manager, Hotjar, Microsoft Clarity, Matomo, Plausible, Fathom |
+| Ad pixel | Google Ads, Meta Pixel, TikTok Pixel, LinkedIn Insight Tag, X Pixel, Pinterest Tag, Snap Pixel |
+| CMS | WordPress, Shopify, Webflow, Wix, Drupal, Joomla, Squarespace, Ghost |
+| Framework or library | React, Next.js, Vue, Nuxt, Angular, Svelte, jQuery, Laravel |
+| CDN or host | Cloudflare, Fastly, Akamai, Amazon CloudFront, Vercel, Netlify |
+
+A vendor counts as found when any of its patterns match a `<script src>` URL, the raw HTML, a response header, a cookie the page sets, or a meta tag such as `generator`.
+
+Each page gets the `analytics/tech-stack` table, one row per vendor. Its Found by column shows the first match, for example `script https://www.googletagmanager.com/gtag/js?id=G-...`, `header cf-ray` or `meta generator "WordPress 6.5"`. A cookie match reports only the cookie name (`cookie laravel_session`). The value can be a session secret, so it never reaches the report.
+
+Laravel is found by its default `laravel_session` cookie. A renamed session cookie or an `XSRF-TOKEN` also counts when its value is Laravel's encrypted format (it starts with `eyJpdiI6`). Another framework's `*_session` cookie does not.
+
+The site-wide `site/tech-stack` table counts the pages each vendor appears on. Both tables are measurements and never move a score. The `analytics/tag-present` rule still decides the analytics finding.
+
+The signatures live in [`crates/sitevet/data/fingerprints.toml`](https://github.com/Abdulkader-Safi/sitevet/blob/main/crates/sitevet/data/fingerprints.toml). Adding a vendor is one `[[vendor]]` entry there, with no engine change. Open a pull request if one you need is missing.
+
 ## Rendered checks
 
 7 rules need a rendered page: `accessibility/axe`, `performance/lcp`, `performance/cls`, `performance/ttfb`, `performance/dom-size`, `performance/page-weight` and `performance/request-count`.
