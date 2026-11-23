@@ -6,12 +6,14 @@
 sitevet audit https://example.com --out report.html
 ```
 
-sitevet crawls up to 100 pages, at most 5 clicks deep, and writes one self-contained HTML file. Open it in any browser; it needs no network and has light and dark themes.
+sitevet crawls up to 100 pages, at most 5 clicks deep, and writes one self-contained HTML file. Open it in any browser; it needs no network.
+
+The report opens on the Pages view: categories on the left, pages in the middle with the worst score first, and the selected page's findings on the right. Press `/` to search pages by path or title. Press `c` for categories. Clicking a category hides every finding outside it. The top bar holds the other views (Overview, Site-wide, Changes) and a theme switch, which follows your system setting until you click it. No JavaScript? The views and the page list still work.
 
 Progress goes to stderr while it runs (shortened here):
 
 ```text
-sitevet 0.5.0  https://example.com
+sitevet 0.6.0  https://example.com
 up to 100 pages, depth 5
 crawling...
 crawled 5 pages, running 490 checks

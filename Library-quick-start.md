@@ -4,7 +4,7 @@ The `sitevet` crate is the same engine the CLI runs. The CLI is a thin wrapper o
 
 ```toml
 [dependencies]
-sitevet = "0.5"
+sitevet = "0.6"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

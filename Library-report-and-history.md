@@ -17,7 +17,7 @@
 
 ### A page
 
-`PageResult` has `url`, `final_url`, `status` (0 when the fetch failed), `error`, `depth`, `redirect_chain`, `response_ms`, `html_bytes`, `truncated`, `language` (declared, detected and the detection confidence), `score`, `findings` and `metrics`.
+`PageResult` has `url`, `final_url`, `title` (the `<title>` text; none in reports saved before 0.6.0), `status` (0 when the fetch failed), `error`, `depth`, `redirect_chain`, `response_ms`, `html_bytes`, `truncated`, `language` (declared, detected and the detection confidence), `score`, `findings` and `metrics`.
 
 ```rust
 for page in &report.pages {
@@ -52,7 +52,7 @@ Keep a fallback arm: `MetricBody` and `MetricCell` are `#[non_exhaustive]`.
 
 ### Site-wide results
 
-`report.site.findings` holds `SiteFinding`s: a `finding` plus the `urls` it affects, such as the pages in a duplicate title group. `report.site.metrics` holds the link graph, click depth, duplicate groups, near-duplicate pairs, the redirect map and the sitemap lists.
+`report.site.findings` holds `SiteFinding`s: a `finding` plus the `urls` it affects, such as the pages in a duplicate title group. `report.site.metrics` holds the link graph, click depth, duplicate groups, near-duplicate pairs, the redirect map, the sitemap lists and the tech stack across pages.
 
 ## Rendering
 

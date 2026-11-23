@@ -30,7 +30,7 @@ These run once after the crawl and compare pages:
 
 ### Measurements
 
-Next to the findings, every page gets measurements that never touch the score: title and description lengths, link and heading tables, Open Graph and Twitter tags, word counts and readability in the page's language, keyword tables, answer-engine signals (an answer near the top, question headings, AI crawler access, `llms.txt`), the structured data tree, author and dates, and with `--browser` the full timing breakdown.
+Next to the findings, every page gets measurements that never touch the score: title and description lengths, link and heading tables, Open Graph and Twitter tags, word counts and readability in the page's language, keyword tables, answer-engine signals (an answer near the top, question headings, AI crawler access, `llms.txt`), the structured data tree, author and dates, the tech stack (analytics, ad pixels, CMS, frameworks and CDN, found from scripts, markup, headers, cookies and meta tags), and with `--browser` the full timing breakdown. The site-wide measurements count each vendor across pages.
 
 ## Rendered checks
 
